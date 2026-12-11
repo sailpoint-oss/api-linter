@@ -1,4 +1,4 @@
-functions: [path-validator, tag-alpha-check, path-segment-check, path-version-check]
+functions: [path-validator, tag-alpha-check, path-segment-check, path-version-check, contract-test-check]
 rules:
   root-tags-must-be-in-alphabetical-order:
     documentationUrl: https://sailpoint-oss.github.io/sailpoint-api-guidelines/#403
@@ -153,3 +153,11 @@ rules:
       functionOptions:
         check: depth
         rule: 147
+  api-must-have-contract-tests:
+    description: "Every API collection in apis/<name>/ must have contract tests in apis/<name>/tests/."
+    message: "{{error}}"
+    resolved: false
+    given: $
+    severity: error
+    then:
+      function: contract-test-check

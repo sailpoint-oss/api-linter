@@ -1,0 +1,11 @@
+# The collection has no tests/ folder.
+# expect: The API "untested-api" has no contract tests
+# expect-count: 1
+openapi: 3.0.3
+info:
+  title: Untested API
+  version: 1.0.0
+  x-audience: external-public
+tags:
+  - name: Untested
+paths: {}

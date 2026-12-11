@@ -1,0 +1,11 @@
+# The collection has no contract tests, but the extension turns off the rule and gives the reason.
+openapi: 3.0.3
+info:
+  title: Ignored API
+  version: 1.0.0
+  x-audience: external-public
+  x-sailpoint-lint-ignore:
+    api-must-have-contract-tests: The API needs credentials that the test tenant cannot get.
+tags:
+  - name: Ignored
+paths: {}

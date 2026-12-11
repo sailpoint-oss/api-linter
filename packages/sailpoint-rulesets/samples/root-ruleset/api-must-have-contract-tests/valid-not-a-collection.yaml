@@ -1,0 +1,9 @@
+# The file is not in an apis/<name>/ folder, for example sailpoint-api.v3.yaml, so the rule does not apply.
+openapi: 3.0.3
+info:
+  title: Versioned API
+  version: 1.0.0
+  x-audience: external-public
+tags:
+  - name: Versioned
+paths: {}

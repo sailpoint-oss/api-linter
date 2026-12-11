@@ -1,0 +1,9 @@
+# The collection has a contract test file in tests/.
+openapi: 3.0.3
+info:
+  title: Tested API
+  version: 1.0.0
+  x-audience: external-public
+tags:
+  - name: Tested
+paths: {}

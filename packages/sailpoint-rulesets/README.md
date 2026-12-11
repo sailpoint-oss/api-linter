@@ -22,6 +22,20 @@ An example command to run on the root API specification:
 spectral lint ~/path-to-spec/api-spec.yaml --ruleset https://raw.githubusercontent.com/sailpoint-oss/api-linter/main/root-ruleset.yaml
 ```
 
+#### Contract tests for each API
+
+The `api-must-have-contract-tests` rule applies to the root file of an API collection, `apis/<name>/openapi.yaml`. The rule reports an error if `apis/<name>/tests/` has no `*.test.mts` file. The contract test runner in `api-specs/contract-tests` finds the tests with the same pattern.
+
+The PR lint runs the root ruleset on each changed `openapi.yaml` file. A PR that adds a new API adds its `openapi.yaml` file, so the rule makes sure that the new API has contract tests. The rule does not apply to the `sailpoint-api.*.yaml` files.
+
+If an API cannot have contract tests, turn off the rule in `info` of its `openapi.yaml` file, and give the reason:
+
+```yaml
+info:
+  x-sailpoint-lint-ignore:
+    api-must-have-contract-tests: The API needs credentials that the test tenant cannot get.
+```
+
 ### Path Ruleset
 
 The path ruleset will lint specific rules on the operation level [GET, POST, PATCH, PUT] specifications. Some rules include making sure parameters have examples, that integer and double types have a valid format specified, and security is defined on how to access the endpoints.
