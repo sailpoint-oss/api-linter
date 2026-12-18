@@ -1,0 +1,23 @@
+# ipGeoCheck is a known subroute property, inline and in methodConfig rows.
+sp-gateway:
+  routes:
+    - id: "sample-route-55-v1"
+      path: "/sample-route-55/v1"
+      service: "identity"
+      routeType: "prefix"
+      stripPrefix: true
+      apiState: "public"
+      subroutes:
+        "/":
+          methods: ["POST"]
+          rateLimit: 10
+          rateLimitIntervalSeconds: 300
+          ipGeoCheck: true
+        "/{id}":
+          rateLimit: 100
+          rateLimitIntervalSeconds: 10
+          methodConfig:
+            - methods: ["PUT"]
+              rateLimit: 15
+              rateLimitIntervalSeconds: 300
+              ipGeoCheck: true

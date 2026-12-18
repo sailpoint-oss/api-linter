@@ -1,0 +1,10 @@
+# ipGeoCheck is a known route property.
+sp-gateway:
+  routes:
+    - id: "sample-route-54-v1"
+      path: "/sample-route-54/v1"
+      service: "identity"
+      routeType: "prefix"
+      stripPrefix: true
+      apiState: "public"
+      ipGeoCheck: true

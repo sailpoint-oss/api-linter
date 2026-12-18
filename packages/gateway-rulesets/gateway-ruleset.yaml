@@ -194,6 +194,28 @@ rules:
         schema:
           type: boolean
 
+  gateway-route-ip-geo-check-must-be-boolean:
+    message: "Invalid value for ipGeoCheck. Must be either true or false."
+    given: "$.sp-gateway.routes.*.ipGeoCheck"
+    severity: error
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: boolean
+
+  gateway-subroute-ip-geo-check-must-be-boolean:
+    message: "Invalid value for ipGeoCheck. Must be either true or false."
+    given:
+      - "$.sp-gateway.routes.*.subroutes.*.ipGeoCheck"
+      - "$.sp-gateway.routes.*.subroutes.*.methodConfig[*].ipGeoCheck"
+    severity: error
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: boolean
+
 #  gateway-route-allowed-fields-in-version-details-map:
 #    message: "Invalid field in versionDetailsMap. Must be a valid api version e.g. beta, v3 or v20XX"
 #    severity: error
