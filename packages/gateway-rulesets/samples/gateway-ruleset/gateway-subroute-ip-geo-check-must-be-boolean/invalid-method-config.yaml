@@ -1,0 +1,18 @@
+# ipGeoCheck is a number on a methodConfig row.
+# expect: Invalid value for ipGeoCheck
+# expect-count: 1
+sp-gateway:
+  routes:
+    - id: "sample-route-60-v1"
+      path: "/sample-route-60/v1"
+      service: "identity"
+      routeType: "prefix"
+      stripPrefix: true
+      apiState: "public"
+      subroutes:
+        "/{id}":
+          methodConfig:
+            - methods: ["PUT"]
+              rateLimit: 15
+              rateLimitIntervalSeconds: 300
+              ipGeoCheck: 1

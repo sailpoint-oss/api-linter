@@ -1,0 +1,12 @@
+# ipGeoCheck is a string.
+# expect: Invalid value for ipGeoCheck
+# expect-count: 1
+sp-gateway:
+  routes:
+    - id: "sample-route-57-v1"
+      path: "/sample-route-57/v1"
+      service: "identity"
+      routeType: "prefix"
+      stripPrefix: true
+      apiState: "public"
+      ipGeoCheck: "true"

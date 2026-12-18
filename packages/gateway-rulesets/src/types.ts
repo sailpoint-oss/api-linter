@@ -62,6 +62,9 @@ export interface Route {
     // If specified then an encrypted client IP is sent to the backend.
     clientIPHeader?: boolean;
 
+    // When true and APIMGMT_IP_GEO_PATH_ENFORCE is on for the org, IP/Geo violations on this route are blocked. Default is false.
+    ipGeoCheck?: boolean;
+
     // Supported client types are clientTimeout1m, clientTimeout2m, clientStreaming with different http timeouts. Default is clientTimeout1m.
     clientType?: string;
 
@@ -124,6 +127,8 @@ export interface Subroute {
     methods?: string[];
     rateLimit?: number;
     rateLimitIntervalSeconds?: number;
+    // When true and APIMGMT_IP_GEO_PATH_ENFORCE is on for the org, IP/Geo violations matching this subroute are blocked. Default is false.
+    ipGeoCheck?: boolean;
     // Per-method rate limiting configuration for this subroute. (optional)
     methodConfig?: MethodConfig[];
 }
@@ -135,6 +140,8 @@ export interface MethodConfig {
     rateLimit: number;
     // Interval in seconds for rate limiting
     rateLimitIntervalSeconds: number;
+    // Same as Subroute.ipGeoCheck, for the methods in this row. (optional)
+    ipGeoCheck?: boolean;
 }
 
 export interface DynamicRateLimitConfig {
@@ -176,6 +183,7 @@ const RouteKeyType: KeysEnum<Route> = {
     featureFlagServiceId: true,
     featureFlagServicePath: true,
     id: true,
+    ipGeoCheck: true,
     latestVersionOverride: true,
     licenses: true,
     methods: true,
@@ -199,6 +207,7 @@ const SubroutesKeyType: KeysEnum<Subroute> = {
     methods: true,
     rateLimit: true,
     rateLimitIntervalSeconds: true,
+    ipGeoCheck: true,
     methodConfig: true
 }
 
